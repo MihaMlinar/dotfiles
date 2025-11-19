@@ -30,5 +30,17 @@ zstyle :compinstall filename '~/.zshrc'
 autoload -Uz compinit
 compinit
 
+# Smarter cd command
+# Must be added after compinit is called
+# Required for tool initialization
+eval "$(zoxide init --cmd j zsh)"
+
+# $NVIM_DIR should be defined in .zshenv
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" # Add tab completion
+
 source /home/mihamlinar/repos/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 source /home/mihamlinar/repos/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# command-line fuzzy finder
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
